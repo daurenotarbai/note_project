@@ -79,9 +79,7 @@ class RefreshTokenModel(Base):
     # Relationships
     user: Mapped["UserModel"] = relationship("UserModel", back_populates="refresh_tokens")
 
-    __table_args__ = (
-        Index("ix_refresh_tokens_user_token", "user_id", "token_hash"),
-    )
+    __table_args__ = (Index("ix_refresh_tokens_user_token", "user_id", "token_hash"),)
 
 
 class NoteModel(Base):

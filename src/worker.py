@@ -45,6 +45,7 @@ class Worker:
 
     def _register_handlers(self) -> None:
         """Register all RPC handlers."""
+
         # Create handler wrapper that manages DB session
         @self._rpc_server.register("note.create")
         async def handle_create(request: RPCRequest) -> Any:
